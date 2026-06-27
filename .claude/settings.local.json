@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python \"C:\\\\Users\\\\OluwaDamisi\\\\Desktop\\\\vidalia\\\\.claude\\\\skills\\\\ui-ux-pro-max\\\\scripts\\\\search.py\" \"luxury premium african spice wellness longevity ecommerce product\" --design-system -p \"African Spice by VGE\" -f markdown 2>&1)"
+    ]
+  }
+}
