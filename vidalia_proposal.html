@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vidalia – Web Expansion Proposal</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print { display: none; }
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 52px;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 2.5px solid #111;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .brand { }
+    .brand-name {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #111;
+    }
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 2px;
+    }
+    .doc-meta { text-align: right; }
+    .doc-meta .label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #aaa;
+      font-weight: 600;
+    }
+    .doc-meta .value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111;
+    }
+    .doc-meta .proposal-no {
+      font-size: 22px;
+      font-weight: 800;
+      color: #111;
+      letter-spacing: -0.5px;
+    }
+
+    /* ── Summary strip ── */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: #111;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .strip-item {
+      padding: 16px 18px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .strip-item:last-child { border-right: none; }
+    .strip-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #888;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .strip-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ── Section ── */
+    .section { margin-bottom: 26px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-num {
+      width: 22px;
+      height: 22px;
+      background: #111;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #111;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ── Deliverables table ── */
+    .deliverables { width: 100%; border-collapse: collapse; }
+    .deliverables thead th {
+      background: #f5f5f3;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      color: #666;
+    }
+    .deliverables thead th:last-child { text-align: right; }
+    .deliverables tbody tr { border-bottom: 1px solid #f0f0f0; }
+    .deliverables tbody tr:last-child { border-bottom: none; }
+    .deliverables tbody td {
+      padding: 9px 12px;
+      vertical-align: top;
+    }
+    .deliverables tbody td:last-child { text-align: right; white-space: nowrap; }
+    .item-name { font-weight: 600; color: #111; font-size: 12px; }
+    .item-desc { font-size: 11px; color: #888; margin-top: 2px; }
+    .item-price { font-weight: 700; color: #111; font-size: 13px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-left: 6px;
+    }
+    .badge-core { background: #111; color: #fff; }
+    .badge-new { background: #e8f5e9; color: #2e7d32; }
+
+    /* ── Totals ── */
+    .totals-block {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+    .totals-table { min-width: 300px; }
+    .totals-table tr td {
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+    .totals-table tr td:first-child { color: #888; }
+    .totals-table tr td:last-child { text-align: right; font-weight: 600; }
+    .total-row td {
+      font-size: 15px !important;
+      font-weight: 800 !important;
+      color: #111 !important;
+      border-top: 2px solid #111;
+      padding-top: 8px !important;
+    }
+    .existing-paid td { color: #888 !important; text-decoration: line-through; }
+
+    /* ── Payment plan ── */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .payment-card {
+      border: 1.5px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .payment-card.highlight {
+      border-color: #111;
+      background: #fafafa;
+    }
+    .payment-title { font-size: 11px; font-weight: 700; color: #111; margin-bottom: 4px; }
+    .payment-amount { font-size: 18px; font-weight: 800; color: #111; }
+    .payment-desc { font-size: 10px; color: #888; margin-top: 4px; }
+
+    /* ── Timeline ── */
+    .timeline { display: flex; gap: 0; }
+    .timeline-item {
+      flex: 1;
+      position: relative;
+      padding-right: 12px;
+    }
+    .timeline-item::after {
+      content: '→';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ccc;
+      font-size: 14px;
+    }
+    .timeline-item:last-child::after { display: none; }
+    .timeline-week {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #888;
+      margin-bottom: 3px;
+    }
+    .timeline-task { font-size: 11px; font-weight: 600; color: #111; }
+
+    /* ── Terms ── */
+    .terms { background: #f9f9f8; border-radius: 10px; padding: 14px 18px; }
+    .terms p { font-size: 11px; color: #666; margin-bottom: 4px; }
+    .terms p:last-child { margin-bottom: 0; }
+    .terms strong { color: #333; }
+
+    /* ── Footer ── */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #e8e8e8;
+    }
+    .footer-left { font-size: 11px; color: #888; }
+    .footer-left strong { color: #111; display: block; font-size: 13px; }
+    .sign-block { text-align: right; }
+    .sign-line {
+      width: 160px;
+      border-bottom: 1.5px solid #ccc;
+      margin-bottom: 4px;
+      margin-left: auto;
+      height: 30px;
+    }
+    .sign-label { font-size: 9px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── Print button ── */
+    .print-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .print-btn:hover { background: #333; }
+  </style>
+</head>
+<body>
+  <button class="print-btn no-print" onclick="window.print()">⬇ Save as PDF</button>
+
+  <div class="page">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-name">VIDALIA</div>
+        <div class="brand-tag">Premium Organic Wellness</div>
+      </div>
+      <div class="doc-meta">
+        <div class="label">Proposal No.</div>
+        <div class="proposal-no">#VDL-002</div>
+        <div style="margin-top:8px">
+          <div class="label">Issued</div>
+          <div class="value">June 27, 2025</div>
+        </div>
+        <div style="margin-top:6px">
+          <div class="label">Valid Until</div>
+          <div class="value">July 27, 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY STRIP -->
+    <div class="summary-strip">
+      <div class="strip-item">
+        <div class="strip-label">Client</div>
+        <div class="strip-value">Vidalia</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-label">Project</div>
+        <div class="strip-value">Website Expansion v2</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-label">Duration</div>
+        <div class="strip-value">6 – 8 Weeks</div>
+      </div>
+      <div class="strip-item">
+        <div class="strip-label">Investment (Expansion)</div>
+        <div class="strip-value">₦280,000</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: SCOPE -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">Project Scope & Deliverables</div>
+      </div>
+
+      <table class="deliverables">
+        <thead>
+          <tr>
+            <th style="width:40%">Deliverable</th>
+            <th>Description</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- CORE (already done) -->
+          <tr style="background:#fafafa">
+            <td>
+              <div class="item-name">Website Design & Build <span class="badge badge-core">Completed</span></div>
+              <div class="item-desc">Landing, Products, Story pages + animations</div>
+            </td>
+            <td><div class="item-desc">Responsive Next.js site, GSAP animations, dark/light theme, SEO/AEO/GEO, mobile nav</div></td>
+            <td><div class="item-price" style="color:#aaa;text-decoration:line-through">₦200,000</div></td>
+          </tr>
+
+          <!-- NEW SERVICES -->
+          <tr>
+            <td>
+              <div class="item-name">Online Payment Integration <span class="badge badge-new">New</span></div>
+              <div class="item-desc">Paystack / Flutterwave checkout</div>
+            </td>
+            <td><div class="item-desc">Secure product checkout, order confirmation emails, payment dashboard & webhook handling</div></td>
+            <td><div class="item-price">₦120,000</div></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">E-Commerce Cart & Orders <span class="badge badge-new">New</span></div>
+              <div class="item-desc">Full shopping cart system</div>
+            </td>
+            <td><div class="item-desc">Add to cart, quantity controls, order history, customer accounts, and order management dashboard</div></td>
+            <td><div class="item-price">₦80,000</div></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Admin Dashboard <span class="badge badge-new">New</span></div>
+              <div class="item-desc">Business management panel</div>
+            </td>
+            <td><div class="item-desc">Manage products, pricing, inventory, view all orders, track revenue, and mark orders fulfilled</div></td>
+            <td><div class="item-price">₦50,000</div></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Wholesale Application Portal <span class="badge badge-new">New</span></div>
+              <div class="item-desc">B2B partner backend</div>
+            </td>
+            <td><div class="item-desc">Connect inquiry form to email backend (Resend), auto-reply, lead tracking in dashboard</div></td>
+            <td><div class="item-price">₦20,000</div></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Delivery & Logistics API <span class="badge badge-new">New</span></div>
+              <div class="item-desc">Automated shipping quotes</div>
+            </td>
+            <td><div class="item-desc">Real-time delivery fee calculation and dispatch notifications for Lagos & Chicago branches</div></td>
+            <td><div class="item-price">₦10,000</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TOTALS -->
+    <div class="totals-block">
+      <table class="totals-table">
+        <tr class="existing-paid">
+          <td>Phase 1 – Website Build (Paid)</td>
+          <td>₦200,000</td>
+        </tr>
+        <tr>
+          <td>Phase 2 – Expansion Subtotal</td>
+          <td>₦280,000</td>
+        </tr>
+        <tr>
+          <td>VAT (0% – Waived)</td>
+          <td>₦0</td>
+        </tr>
+        <tr class="total-row">
+          <td>TOTAL OUTSTANDING</td>
+          <td>₦280,000</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- SECTION 2: PAYMENT PLAN -->
+    <div class="section" style="margin-top:24px">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">Payment Options</div>
+      </div>
+
+      <div class="payment-grid">
+        <div class="payment-card">
+          <div class="payment-title">Option A — Full Upfront</div>
+          <div class="payment-amount">₦280,000</div>
+          <div class="payment-desc">Pay in full before work begins. Work starts within 48 hours of confirmation.</div>
+        </div>
+        <div class="payment-card highlight">
+          <div class="payment-title">Option B — 60/40 Split ⭐ Recommended</div>
+          <div class="payment-amount">₦168,000</div>
+          <div class="payment-desc">60% (₦168,000) to start. 40% (₦112,000) on final delivery & sign-off.</div>
+        </div>
+        <div class="payment-card">
+          <div class="payment-title">Option C — 3-Part Milestone</div>
+          <div class="payment-amount">₦93,300 ×3</div>
+          <div class="payment-desc">Three equal payments tied to: kickoff, mid-point review, and final delivery.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: TIMELINE -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title">Delivery Timeline</div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-week">Week 1–2</div>
+          <div class="timeline-task">Paystack Integration & Cart Logic</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 3–4</div>
+          <div class="timeline-task">Order System & Customer Accounts</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 5–6</div>
+          <div class="timeline-task">Admin Dashboard & Wholesale Backend</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-week">Week 7–8</div>
+          <div class="timeline-task">Testing, Launch & Handover</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: TERMS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title">Terms & Conditions</div>
+      </div>
+      <div class="terms">
+        <p><strong>Revision Rounds:</strong> Up to 3 rounds of revisions are included per feature. Additional revisions billed at ₦5,000/hr.</p>
+        <p><strong>Ownership:</strong> Full source code ownership is transferred to Vidalia upon final payment clearance.</p>
+        <p><strong>Support:</strong> 30 days of complimentary bug-fix support post-launch. Ongoing maintenance available at ₦15,000/month.</p>
+        <p><strong>Validity:</strong> This proposal is valid for 30 days from the date of issue. Prices may be revised after this period.</p>
+        <p><strong>Third-party Costs:</strong> Paystack/Flutterwave transaction fees, hosting, and domain renewal costs are not included and are billed directly to Vidalia by those providers.</p>
+      </div>
+    </div>
+
+    <!-- FOOTER / SIGNATURES -->
+    <div class="footer">
+      <div class="footer-left">
+        <strong>Prepared by</strong>
+        Developer / Agency Name<br/>
+        dev@example.com · +234 ——— ———
+      </div>
+      <div style="display:flex;gap:40px">
+        <div class="sign-block">
+          <div class="sign-line"></div>
+          <div class="sign-label">Client Signature & Date</div>
+        </div>
+        <div class="sign-block">
+          <div class="sign-line"></div>
+          <div class="sign-label">Developer Signature & Date</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

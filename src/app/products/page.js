@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { toast } from "react-toastify";
+import ProductGrid from "@/components/ProductGrid";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,36 +25,6 @@ function SlideText({ children, className = "", from = "bottom", delay = 0 }) {
     </div>
   );
 }
-
-const products = [
-  {
-    id: 1,
-    name: "Mini Hot",
-    price: "$15",
-    label: null,
-    image: "/images/mini hot.png",
-    description: "A gentle introduction to our spice world. Perfect for subtle warmth in everyday dressings and delicate dishes.",
-    dots: 2,
-  },
-  {
-    id: 2,
-    name: "Medium Hot",
-    price: "$25",
-    label: "BEST SELLER",
-    image: "/images/suys pepper medium hot.png",
-    description: "Our signature balance. Bold enough to be noticed, refined enough to let the ingredients speak for themselves.",
-    dots: 2,
-  },
-  {
-    id: 3,
-    name: "Maxi Hot",
-    price: "$20",
-    label: null,
-    image: "/images/pepper soup spice.png",
-    description: "For the connoisseur of intensity. A powerful, clean heat that lingers beautifully and transforms the palate.",
-    dots: 3,
-  },
-];
 
 export default function ProductsPage() {
   const pathname = usePathname();
@@ -88,84 +59,15 @@ export default function ProductsPage() {
   return (
     <div ref={rootRef} className="min-h-screen bg-background">
 
-      {/* ── Hero Banner ── */}
-      <section className="pt-28 pb-20 text-center border-b border-border-subtle">
-        <div className="max-w-3xl mx-auto px-6">
-          <SlideText from="top" delay={0.1}>
-            <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-card border border-border-subtle mb-6">
-              <span className="text-xs font-semibold tracking-widest uppercase text-muted">Premium Products</span>
-            </div>
-          </SlideText>
-          <SlideText from="bottom" delay={0.25}>
-            <h1 className="text-5xl md:text-6xl font-light text-foreground mb-3 leading-tight">Elevate Your Menu with</h1>
-          </SlideText>
-          <SlideText from="top" delay={0.4}>
-            <h1 className="text-5xl md:text-6xl font-semibold text-foreground mb-6 leading-tight">Vidalia's Daily Ritual.</h1>
-          </SlideText>
-          <SlideText from="bottom" delay={0.55} className="max-w-xl mx-auto">
-            <p className="text-muted text-lg">
-              Bring the essence of organic heat to your table. Our artisanal spice blends are crafted for those who appreciate the finer notes of intensity.
-            </p>
-          </SlideText>
-        </div>
-      </section>
-
       {/* ── Product List (Stacked) ── */}
-      <section className="py-24 bg-background">
+      <section className="pt-32 pb-24 bg-background">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div data-slide className="flex items-end justify-between mb-20">
+          <div data-slide className="flex items-end justify-between mb-12">
             <p className="text-xs uppercase tracking-widest text-muted font-semibold">The Daily Ritual Collection</p>
-            <p className="text-xs uppercase tracking-widest text-muted font-semibold">3 Distinct Intensities</p>
+            <p className="text-xs uppercase tracking-widest text-muted font-semibold">6 Distinct Blends</p>
           </div>
 
-          <div style={{ paddingBottom: "30vh" }}>
-            {products.map((p, i) => (
-              <div
-                key={p.id}
-                className={`sticky rounded-[32px] border transition-all duration-300 shadow-xl ${
-                  p.label
-                    ? "border-border-subtle bg-card-alt"
-                    : "border-border-subtle bg-card"
-                } p-8 md:p-14 flex flex-col md:flex-row items-center gap-12 mb-6`}
-                style={{ top: `${6 + i * 2}rem` }}
-              >
-                <div className="flex-1 w-full relative h-[340px] md:order-last">
-                  {p.label && (
-                    <div className="absolute top-0 right-0 inline-flex items-center px-4 py-1 rounded-full bg-foreground/10 border border-border-subtle z-10">
-                      <span className="text-[10px] font-bold tracking-widest uppercase text-muted">{p.label}</span>
-                    </div>
-                  )}
-                  <Image src={p.image} alt={p.name} fill className="object-contain" />
-                </div>
-
-                <div className="flex-1 flex flex-col items-start">
-                  <div className="flex gap-1.5 mb-6">
-                    {Array.from({ length: p.dots }).map((_, j) => (
-                      <span key={j} className="w-3 h-3 rounded-full bg-foreground/20 inline-block" />
-                    ))}
-                  </div>
-                  
-                  <div className="flex items-center gap-6 mb-6">
-                    <h3 className="text-4xl font-light text-foreground">{p.name}</h3>
-                    <span className="text-3xl font-light text-foreground opacity-50">{p.price}</span>
-                  </div>
-                  
-                  <p className="text-lg text-muted leading-relaxed mb-10 max-w-md">{p.description}</p>
-
-                  <button
-                    onClick={() => toast.info("Shop functionality launching soon!")}
-                    className={`px-10 py-4 rounded-full text-sm font-bold uppercase tracking-widest transition-all ${
-                      p.label
-                        ? "bg-foreground text-background hover:opacity-80"
-                        : "bg-card-alt text-foreground hover:bg-foreground hover:text-background border border-border-subtle"
-                    }`}
-                  >
-                    Wholesale Pricing
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ProductGrid />
         </div>
       </section>
 
