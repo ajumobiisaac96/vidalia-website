@@ -73,7 +73,7 @@ export default function AboutUsPage() {
         <div className="flex flex-col md:flex-row items-center gap-16">
           <div data-slide className="flex-1 relative w-full aspect-[4/5] md:aspect-square bg-[#F9F5EC] dark:bg-[#111] rounded-3xl overflow-hidden border border-border-subtle shadow-xl">
             <Image
-              src="/images/suya_medium_bowl.png"
+              src="/images/suya_medium_bowl.webp"
               alt="Vidalia Products"
               fill
               className="object-contain p-10 drop-shadow-2xl hover:scale-105 transition-transform duration-700"
@@ -109,7 +109,7 @@ export default function AboutUsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Wide card */}
             <div data-slide className="lg:col-span-2 relative h-[300px] rounded-2xl overflow-hidden bg-card-alt border border-border-subtle group">
-              <Image src="/images/suya_maxi_bowl.png" alt="Traditional Sourcing" fill className="object-contain p-8 group-hover:scale-105 transition-transform duration-700" />
+              <Image src="/images/suya_maxi_bowl.webp" alt="Traditional Sourcing" fill className="object-contain p-8 group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-x-6 bottom-6 bg-white/90 dark:bg-black/80 backdrop-blur-sm p-6 rounded-xl border border-border-subtle">
                 <h3 className="text-xl font-bold text-brand-chocolate dark:text-[#E8DCC4] mb-1">Traditional Sourcing</h3>
                 <p className="text-sm text-foreground/70">Partnering directly with farmers to ensure authentic, sun-dried ingredients.</p>

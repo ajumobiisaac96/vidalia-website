@@ -12,7 +12,7 @@ const products = [
     name: "Mini Hot Suya Pepper",
     price: "$20",
     label: "Bestseller",
-    image: "/images/suya_mini_bowl.png",
+    image: "/images/suya_mini_bowl.webp",
     filterClass: ""
   },
   {
@@ -20,7 +20,7 @@ const products = [
     name: "Medium Hot Suya Pepper",
     price: "$30",
     label: "100% Organic",
-    image: "/images/suya_medium_bowl.png",
+    image: "/images/suya_medium_bowl.webp",
     filterClass: ""
   },
   {
@@ -28,7 +28,7 @@ const products = [
     name: "Maxi Hot Suya Pepper",
     price: "$24",
     label: "Spicy",
-    image: "/images/suya_maxi_bowl.png",
+    image: "/images/suya_maxi_bowl.webp",
     filterClass: ""
   },
   {
@@ -36,7 +36,7 @@ const products = [
     name: "Mini Hot Pepper Soup Spice",
     price: "$20",
     label: "New",
-    image: "/images/suya_mini_bowl.png",
+    image: "/images/suya_mini_bowl.webp",
     filterClass: "hue-rotate-[20deg] brightness-[0.8] saturate-[1.2]"
   },
   {
@@ -44,7 +44,7 @@ const products = [
     name: "Medium Hot Pepper Soup Spice",
     price: "$30",
     label: "Trending",
-    image: "/images/suya_medium_bowl.png",
+    image: "/images/suya_medium_bowl.webp",
     filterClass: "hue-rotate-[20deg] brightness-[0.8] saturate-[1.2]"
   },
   {
@@ -52,7 +52,7 @@ const products = [
     name: "Maxi Hot Pepper Soup Spice",
     price: "$24",
     label: "100% Organic",
-    image: "/images/suya_maxi_bowl.png",
+    image: "/images/suya_maxi_bowl.webp",
     filterClass: "hue-rotate-[20deg] brightness-[0.8] saturate-[1.2]"
   }
 ];

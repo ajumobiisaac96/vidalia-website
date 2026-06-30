@@ -13,7 +13,7 @@ export default function Footer() {
               alt="Vidalia Logo"
               width={160}
               height={50}
-              className="h-10 w-auto mb-6 object-contain dark:invert"
+              className="h-10 w-auto mb-6 object-contain"
             />
             <p className="text-sm text-muted max-w-xs leading-relaxed">
               Artisanal heat for the conscious consumer.

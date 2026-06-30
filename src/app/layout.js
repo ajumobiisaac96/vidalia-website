@@ -1,6 +1,8 @@
 import { Manrope, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
+import AnnouncementBar from "@/components/AnnouncementBar";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./globals.css";
@@ -27,7 +29,7 @@ export const metadata = {
     siteName: "Vidalia",
     images: [
       {
-        url: "/images/hero section.png",
+        url: "/images/hero section.webp",
         width: 1200,
         height: 630,
       },
@@ -39,7 +41,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Vidalia | Premium Organic Wellness",
     description: "Elevating organic wellness through pure, artisanal botanical craftsmanship.",
-    images: ["/images/hero section.png"],
+    images: ["/images/hero section.webp"],
   },
   icons: {
     icon: "/logo.png",
@@ -56,8 +58,10 @@ export default function RootLayout({ children }) {
       className={`${manrope.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
+          <ScrollToTop />
+          <AnnouncementBar />
           <Navbar />
-          <main className="flex-grow mt-16">
+          <main className="flex-grow">
             {children}
           </main>
           <Footer />

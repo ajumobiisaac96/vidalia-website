@@ -78,7 +78,7 @@ export default function StoryPage() {
         <div className="flex flex-col md:flex-row items-center gap-16">
           <div data-slide className="flex-1 relative w-full aspect-[4/5] md:aspect-square bg-card-alt rounded-3xl overflow-hidden border border-border-subtle">
             <Image
-              src="/images/pepper soup spice.png"
+              src="/images/pepper soup spice.webp"
               alt="Vidalia Products"
               fill
               className="object-contain p-10"
@@ -113,7 +113,7 @@ export default function StoryPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Wide card */}
             <div data-slide className="lg:col-span-2 relative h-[300px] rounded-2xl overflow-hidden bg-card border border-border-subtle">
-              <Image src="/images/hero section.png" alt="Sustainable Harvesting" fill className="object-contain p-8" />
+              <Image src="/images/hero section.webp" alt="Sustainable Harvesting" fill className="object-contain p-8" />
               <div className="absolute inset-x-6 bottom-6 bg-card/90 dark:bg-card/80 backdrop-blur-sm p-6 rounded-xl border border-border-subtle">
                 <h3 className="text-xl font-medium text-foreground mb-1">Sustainable Harvesting</h3>
                 <p className="text-sm text-muted">We ensure every harvest replenishes the soil, maintaining a cyclical relationship with the land.</p>
