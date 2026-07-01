@@ -4,7 +4,7 @@ export default function Wholesale() {
   return (
     <div className="flex flex-col min-h-screen bg-[#fdfdfc]">
       {/* Header Section */}
-      <section className="pt-24 pb-16 text-center max-w-4xl mx-auto px-4">
+      <section className="pt-[200px] md:pt-[220px] pb-16 text-center max-w-4xl mx-auto px-4">
         <div className="inline-block bg-[#e3eadc] px-4 py-1.5 rounded-full mb-8">
           <span className="text-xs font-semibold text-[#1b2e21] uppercase tracking-widest">Premium Wholesale</span>
         </div>
@@ -27,7 +27,7 @@ export default function Wholesale() {
           {/* Product 1 */}
           <div className="bg-white rounded-2xl p-6 border border-[#eaeaea] shadow-sm hover:shadow-md transition-shadow flex flex-col items-center text-center">
             <div className="relative w-full h-64 mb-8 bg-[#f8f9f8] rounded-xl overflow-hidden">
-              <Image src="/product_jar.webp" alt="Mini Hot" fill className="object-cover mix-blend-multiply" />
+              <Image src="/images/pouch_black.png" alt="Mini Hot" fill className="object-contain" />
             </div>
             <h3 className="text-lg font-medium text-[#1c231e] mb-3">Mini Hot</h3>
             <p className="text-sm text-[#1c231e]/70 mb-8 leading-relaxed flex-grow">
@@ -47,7 +47,7 @@ export default function Wholesale() {
           <div className="bg-white rounded-2xl p-6 border border-[#eaeaea] shadow-sm hover:shadow-md transition-shadow flex flex-col items-center text-center relative overflow-hidden">
             <div className="absolute top-0 inset-x-0 h-1 bg-[#1b2e21]"></div>
             <div className="relative w-full h-64 mb-6 bg-[#f8f9f8] rounded-xl overflow-hidden">
-              <Image src="/product_jar.webp" alt="Medium Hot" fill className="object-cover mix-blend-multiply" />
+              <Image src="/images/pouch_kraft.png" alt="Medium Hot" fill className="object-contain" />
             </div>
             <div className="inline-block bg-[#e3eadc] px-3 py-1 rounded-full mb-4">
               <span className="text-[10px] font-bold text-[#1b2e21] uppercase tracking-wider">Bestseller</span>
@@ -69,7 +69,7 @@ export default function Wholesale() {
           {/* Product 3 */}
           <div className="bg-white rounded-2xl p-6 border border-[#eaeaea] shadow-sm hover:shadow-md transition-shadow flex flex-col items-center text-center">
             <div className="relative w-full h-64 mb-8 bg-[#f8f9f8] rounded-xl overflow-hidden">
-              <Image src="/product_jar.webp" alt="Maxi Hot" fill className="object-cover mix-blend-multiply" />
+              <Image src="/images/pouch_black.png" alt="Maxi Hot" fill className="object-contain" />
             </div>
             <h3 className="text-lg font-medium text-[#1c231e] mb-3">Maxi Hot</h3>
             <p className="text-sm text-[#1c231e]/70 mb-8 leading-relaxed flex-grow">

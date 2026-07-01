@@ -63,7 +63,7 @@ export default function Home() {
     <div ref={rootRef} className="flex flex-col min-h-screen bg-background">
 
       {/* ════════════════ HERO ════════════════ */}
-      <section id="hero" className="relative w-full h-screen min-h-[650px] bg-background overflow-hidden pt-[104px]">
+      <section id="hero" className="relative w-full min-h-[calc(100vh-120px)] md:min-h-[calc(100vh-168px)] bg-background overflow-hidden pt-[140px] md:pt-[180px]">
 
         {/* Bottom Left Scatter Spices — desktop only */}
         <div
@@ -127,7 +127,7 @@ export default function Home() {
 
         {/* ── DESKTOP LAYOUT (Side-by-side) ── */}
         <div
-          className="hidden md:block absolute top-[54%] -translate-y-1/2 right-0 lg:right-6 w-[500px] h-[500px] lg:w-[600px] lg:h-[600px] rounded-full overflow-hidden pointer-events-none z-0 mix-blend-multiply dark:mix-blend-screen"
+          className="hidden md:block absolute top-[62%] -translate-y-1/2 right-0 w-[450px] h-[450px] lg:w-[500px] lg:h-[500px] rounded-full overflow-hidden pointer-events-none z-0 mix-blend-multiply dark:mix-blend-screen"
         >
           <div className="relative w-full h-full animate-spin-slow origin-center">
             <Image
@@ -136,7 +136,7 @@ export default function Home() {
               fill
               className="object-cover"
               priority
-              sizes="(max-width: 1024px) 500px, 600px"
+              sizes="(max-width: 1024px) 450px, 500px"
             />
           </div>
         </div>
@@ -159,7 +159,7 @@ export default function Home() {
                 From Mini Hot Suya Pepper to Maxi Hot Pepper Soup Spice — discover the taste of Africa in every pinch.
               </p>
             </SlideText>
-            <SlideText from="bottom" delay={0.85}>
+            <SlideText from="bottom" delay={0.85} className="mb-16">
               <Link
                 href="/products"
                 className="inline-flex items-center px-9 py-3.5 bg-brand-gold text-white rounded-full text-sm font-bold shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all"
@@ -169,6 +169,7 @@ export default function Home() {
             </SlideText>
           </div>
         </div>
+
       </section>
 
       {/* ════════════════ MARQUEE ════════════════ */}
@@ -195,18 +196,41 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ════════════════ COLLECTIONS ════════════════ */}
+      {/* ════════════════ EDITORIAL COLLECTIONS ════════════════ */}
       <section id="collections" className="py-24 bg-[#F9F5EC] dark:bg-[#111]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16" data-slide>
-            <h2 className="text-3xl md:text-4xl lg:text-[40px] font-bold text-brand-chocolate tracking-tight">Explore Our Pure Spice Collections</h2>
+            <h2 className="text-3xl md:text-5xl font-light text-brand-chocolate tracking-tight mb-4">Discover The Spice House Difference</h2>
+            <p className="text-brand-chocolate/70 max-w-2xl mx-auto">Elevate your daily rituals with our globally sourced, small-batch milled spice collections.</p>
           </div>
-          <ProductGrid />
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
+            {/* Editorial Feature Large */}
+            <Link href="/products" className="group relative col-span-1 md:col-span-2 row-span-2 h-[400px] md:h-full rounded-2xl overflow-hidden" data-slide>
+              <Image src="/images/pouch_black.png" alt="Black Pouch" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute bottom-8 left-8 text-white">
+                <p className="text-xs font-bold uppercase tracking-widest mb-2 text-brand-gold">Best Sellers</p>
+                <h3 className="text-3xl font-bold mb-4">The Essentials</h3>
+                <span className="inline-flex items-center text-sm font-bold hover:text-brand-gold transition-colors">
+                  Shop Collection
+                  <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </span>
+              </div>
+            </Link>
 
-          <div className="mt-20 text-center" data-slide>
-            <Link href="/products" className="inline-flex items-center text-brand-chocolate font-bold text-lg hover:opacity-70 transition-opacity">
-              Explore More
-              <svg className="ml-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            {/* Standard Grid integration */}
+            <div className="col-span-1 md:col-span-2 lg:col-span-2">
+              <ProductGrid limit={2} />
+            </div>
+            <div className="col-span-1 md:col-span-2 lg:col-span-4 mt-6">
+              <ProductGrid limit={3} />
+            </div>
+          </div>
+
+          <div className="text-center" data-slide>
+            <Link href="/products" className="inline-flex items-center px-10 py-4 bg-brand-chocolate text-white rounded-full font-bold uppercase tracking-widest hover:bg-brand-gold transition-colors">
+              View All Spices
             </Link>
           </div>
         </div>

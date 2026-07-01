@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useLayoutEffect } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -28,6 +28,7 @@ function SlideText({ children, className = "", from = "bottom", delay = 0 }) {
 export default function AboutUsPage() {
   const pathname = usePathname();
   const rootRef = useRef(null);
+  const [videoOpen, setVideoOpen] = useState(false);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -52,7 +53,7 @@ export default function AboutUsPage() {
     <div ref={rootRef} className="flex flex-col min-h-screen bg-background">
 
       {/* ── Hero ── */}
-      <section className="pt-32 pb-20 text-center max-w-4xl mx-auto px-6">
+      <section className="pt-[200px] md:pt-[220px] pb-20 text-center max-w-4xl mx-auto px-6">
         <SlideText from="top" delay={0.1}>
           <p className="text-xs font-semibold text-brand-gold uppercase tracking-widest mb-6">Our Heritage</p>
         </SlideText>
@@ -66,6 +67,34 @@ export default function AboutUsPage() {
             From Mini Hot Suya Pepper to Maxi Hot Pepper Soup Spice — discover the taste of Africa in every pinch. We are on a mission to bring authentic, unadulterated Nigerian flavor to the global conscious consumer.
           </p>
         </SlideText>
+      </section>
+
+      {/* ── Video Mockup ── */}
+      <section className="py-12 bg-brand-chocolate" data-slide>
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-10">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold mb-3">Watch & Discover</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">See Our Spices Come to Life</h2>
+          </div>
+
+          {/* Inline Looping GIF/Video */}
+          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 h-[300px] sm:h-[400px] md:h-[500px] bg-black">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover opacity-80"
+            >
+              {/* Using a placeholder food/spice related royalty-free video. Replace with your own 10s MP4 or GIF in /public/images/ */}
+              <source src="https://cdn.pixabay.com/video/2021/08/04/83896-584742517_tiny.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-8">
+              <p className="text-white font-semibold tracking-wider uppercase text-sm">Real Spices in Motion</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ── Philosophy ── */}
