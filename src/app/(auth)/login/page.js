@@ -5,23 +5,61 @@ import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+function FieldError({ message }) {
+  if (!message) return null;
+  return (
+    <p className="text-red-500 text-xs font-semibold mt-1.5 flex items-center gap-1">
+      <svg className="w-3 h-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+      </svg>
+      {message}
+    </p>
+  );
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showPass, setShowPass] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+    const errs = {};
+    if (!email.trim()) {
+      errs.email = "Email address is required.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errs.email = "Please enter a valid email address.";
+    }
+    if (!password) {
+      errs.password = "Password is required.";
+    } else if (password.length < 6) {
+      errs.password = "Password must be at least 6 characters.";
+    }
+    return errs;
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
+    setErrors({});
     setIsLoading(true);
-    // Simulate login — swap for real API later
     sessionStorage.setItem("auth_user", JSON.stringify({ email, name: email.split("@")[0] }));
     setTimeout(() => {
       setIsLoading(false);
       router.push("/");
     }, 1000);
   };
+
+  const inputClass = (field) =>
+    `w-full px-4 py-3.5 bg-[#F9F5EC] border rounded-xl text-sm focus:outline-none focus:border-brand-chocolate transition-colors placeholder:text-black/30 ${
+      errors[field] ? "border-red-400 bg-red-50/50" : "border-black/10"
+    }`;
 
   return (
     <div className="w-full max-w-md px-4">
@@ -35,17 +73,19 @@ export default function LoginPage() {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="px-8 py-8 space-y-5">
+        <form onSubmit={handleSubmit} noValidate className="px-8 py-8 space-y-5">
           <div>
             <label className="block text-xs font-bold text-brand-chocolate uppercase tracking-wider mb-2">Email Address</label>
             <input
               type="email"
+              inputMode="email"
+              autoComplete="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => { setEmail(e.target.value); if (errors.email) setErrors((p) => ({ ...p, email: "" })); }}
               placeholder="you@example.com"
-              className="w-full px-4 py-3.5 bg-[#F9F5EC] border border-black/10 rounded-xl text-sm focus:outline-none focus:border-brand-chocolate transition-colors placeholder:text-black/30"
-              required
+              className={inputClass("email")}
             />
+            <FieldError message={errors.email} />
           </div>
 
           <div>
@@ -56,11 +96,11 @@ export default function LoginPage() {
             <div className="relative">
               <input
                 type={showPass ? "text" : "password"}
+                autoComplete="current-password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => { setPassword(e.target.value); if (errors.password) setErrors((p) => ({ ...p, password: "" })); }}
                 placeholder="••••••••"
-                className="w-full px-4 py-3.5 bg-[#F9F5EC] border border-black/10 rounded-xl text-sm focus:outline-none focus:border-brand-chocolate transition-colors placeholder:text-black/30 pr-12"
-                required
+                className={`${inputClass("password")} pr-12`}
               />
               <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-foreground transition-colors">
                 {showPass ? (
@@ -70,6 +110,7 @@ export default function LoginPage() {
                 )}
               </button>
             </div>
+            <FieldError message={errors.password} />
           </div>
 
           <button
@@ -104,7 +145,7 @@ export default function LoginPage() {
       </div>
 
       <p className="mt-6 text-center text-sm text-foreground/60">
-        Don't have an account?{" "}
+        Don&apos;t have an account?{" "}
         <Link href="/register" className="font-bold text-brand-chocolate hover:text-brand-gold transition-colors">
           Create one for free
         </Link>

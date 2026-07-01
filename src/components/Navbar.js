@@ -187,6 +187,24 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
+            
+            {/* Mobile Auth Links */}
+            <div className="pt-8 flex flex-col gap-4">
+              <Link 
+                href="/login" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full py-3.5 border-2 border-brand-chocolate text-brand-chocolate rounded-full font-bold text-center uppercase tracking-widest"
+              >
+                Log In
+              </Link>
+              <Link 
+                href="/register" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full py-3.5 bg-brand-chocolate text-white rounded-full font-bold text-center uppercase tracking-widest"
+              >
+                Create Account
+              </Link>
+            </div>
           </div>
         </div>
       )}

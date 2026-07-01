@@ -77,20 +77,17 @@ export default function AboutUsPage() {
             <h2 className="text-3xl md:text-4xl font-bold text-white">See Our Spices Come to Life</h2>
           </div>
 
-          {/* Inline Looping GIF/Video */}
-          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 h-[300px] sm:h-[400px] md:h-[500px] bg-black">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="absolute inset-0 w-full h-full object-cover opacity-80"
-            >
-              {/* Using a placeholder food/spice related royalty-free video. Replace with your own 10s MP4 or GIF in /public/images/ */}
-              <source src="https://cdn.pixabay.com/video/2021/08/04/83896-584742517_tiny.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-8">
+          {/* Spice Visual — swap src with your own video by adding an MP4 to /public/images/ */}
+          <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 h-[300px] sm:h-[400px] md:h-[500px]">
+            <Image
+              src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1200&q=80"
+              alt="Authentic African spices spread out on a surface"
+              fill
+              className="object-cover opacity-90"
+              sizes="(max-width: 768px) 100vw, 80vw"
+              unoptimized
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end justify-center pb-8">
               <p className="text-white font-semibold tracking-wider uppercase text-sm">Real Spices in Motion</p>
             </div>
           </div>

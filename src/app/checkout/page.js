@@ -28,15 +28,30 @@ function StepIndicator({ current }) {
   );
 }
 
-function InputField({ label, name, type = "text", value, onChange, placeholder, required, half }) {
+function FieldError({ message }) {
+  if (!message) return null;
+  return (
+    <p className="text-red-500 text-xs font-semibold mt-1.5 flex items-center gap-1">
+      <svg className="w-3 h-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+      </svg>
+      {message}
+    </p>
+  );
+}
+
+function InputField({ label, name, type = "text", value, onChange, placeholder, half, error }) {
   return (
     <div className={half ? "col-span-1" : "col-span-2"}>
       <label className="block text-xs font-bold text-brand-chocolate uppercase tracking-wider mb-2">{label}</label>
       <input
         type={type} name={name} value={value} onChange={onChange}
-        placeholder={placeholder} required={required}
-        className="w-full px-4 py-3 bg-background border border-border-subtle rounded-xl text-sm focus:outline-none focus:border-brand-chocolate transition-colors"
+        placeholder={placeholder}
+        className={`w-full px-4 py-3 border rounded-xl text-sm focus:outline-none focus:border-brand-chocolate transition-colors ${
+          error ? "border-red-400 bg-red-50/50" : "bg-background border-border-subtle"
+        }`}
       />
+      <FieldError message={error} />
     </div>
   );
 }
@@ -50,9 +65,27 @@ export default function CheckoutPage() {
 
   const [shipping, setShipping] = useState({ firstName: "", lastName: "", email: "", phone: "", address: "", city: "", state: "", zip: "" });
   const [payment, setPayment] = useState({ method: "card", cardNumber: "", expiry: "", cvv: "", name: "" });
+  const [shippingErrors, setShippingErrors] = useState({});
 
-  const handleShipping = (e) => setShipping({ ...shipping, [e.target.name]: e.target.value });
+  const handleShipping = (e) => {
+    const { name, value } = e.target;
+    setShipping((p) => ({ ...p, [name]: value }));
+    if (shippingErrors[name]) setShippingErrors((p) => ({ ...p, [name]: "" }));
+  };
   const handlePayment = (e) => setPayment({ ...payment, [e.target.name]: e.target.value });
+
+  const validateShipping = () => {
+    const errs = {};
+    if (!shipping.firstName.trim()) errs.firstName = "First name is required.";
+    if (!shipping.lastName.trim()) errs.lastName = "Last name is required.";
+    if (!shipping.email.trim()) errs.email = "Email is required.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(shipping.email)) errs.email = "Enter a valid email.";
+    if (!shipping.phone.trim()) errs.phone = "Phone number is required.";
+    if (!shipping.address.trim()) errs.address = "Delivery address is required.";
+    if (!shipping.city.trim()) errs.city = "City is required.";
+    if (!shipping.state.trim()) errs.state = "State is required.";
+    return errs;
+  };
 
   const safeTotalPrice = totalPrice || 0;
   const shippingFee = safeTotalPrice >= 25000 ? 0 : 1500;
@@ -124,16 +157,16 @@ export default function CheckoutPage() {
 
             {/* STEP 0 — Shipping */}
             {step === 0 && (
-              <form onSubmit={(e) => { e.preventDefault(); setStep(1); }}>
+              <form onSubmit={(e) => { e.preventDefault(); const errs = validateShipping(); if (Object.keys(errs).length > 0) { setShippingErrors(errs); return; } setShippingErrors({}); setStep(1); }}>
                 <h2 className="text-xl font-bold text-brand-chocolate mb-6">Shipping Information</h2>
                 <div className="grid grid-cols-2 gap-4">
-                  <InputField half label="First Name" name="firstName" value={shipping.firstName} onChange={handleShipping} placeholder="Amara" required />
-                  <InputField half label="Last Name" name="lastName" value={shipping.lastName} onChange={handleShipping} placeholder="Okafor" required />
-                  <InputField label="Email Address" name="email" type="email" value={shipping.email} onChange={handleShipping} placeholder="amara@email.com" required />
-                  <InputField label="Phone Number" name="phone" type="tel" value={shipping.phone} onChange={handleShipping} placeholder="+234 800 000 0000" required />
-                  <InputField label="Delivery Address" name="address" value={shipping.address} onChange={handleShipping} placeholder="14 Wole Soyinka Close" required />
-                  <InputField half label="City" name="city" value={shipping.city} onChange={handleShipping} placeholder="Lagos" required />
-                  <InputField half label="State" name="state" value={shipping.state} onChange={handleShipping} placeholder="Lagos State" required />
+                  <InputField half label="First Name" name="firstName" value={shipping.firstName} onChange={handleShipping} placeholder="Amara" error={shippingErrors.firstName} />
+                  <InputField half label="Last Name" name="lastName" value={shipping.lastName} onChange={handleShipping} placeholder="Okafor" error={shippingErrors.lastName} />
+                  <InputField label="Email Address" name="email" type="email" value={shipping.email} onChange={handleShipping} placeholder="amara@email.com" error={shippingErrors.email} />
+                  <InputField label="Phone Number" name="phone" type="tel" value={shipping.phone} onChange={handleShipping} placeholder="+234 800 000 0000" error={shippingErrors.phone} />
+                  <InputField label="Delivery Address" name="address" value={shipping.address} onChange={handleShipping} placeholder="14 Wole Soyinka Close" error={shippingErrors.address} />
+                  <InputField half label="City" name="city" value={shipping.city} onChange={handleShipping} placeholder="Lagos" error={shippingErrors.city} />
+                  <InputField half label="State" name="state" value={shipping.state} onChange={handleShipping} placeholder="Lagos State" error={shippingErrors.state} />
                 </div>
 
                 <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-2xl flex items-center gap-3">
