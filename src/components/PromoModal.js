@@ -41,7 +41,7 @@ export default function PromoModal() {
         {/* Top Image — 60% of modal */}
         <div className="relative w-full h-72 sm:h-80">
           <Image
-            src="/images/promo_bg.png"
+            src="/images/pouch_black_vge.png"
             alt="Vidalia Bonanza"
             fill
             className="object-cover"
