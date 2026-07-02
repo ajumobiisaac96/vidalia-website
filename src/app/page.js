@@ -207,8 +207,8 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
             {/* Editorial Feature Large */}
             <Link href="/products" className="group relative col-span-1 md:col-span-2 row-span-2 h-[400px] md:h-full rounded-2xl overflow-hidden" data-slide>
-              <Image src="/images/pouch_black.png" alt="Black Pouch" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <Image src="/images/pouch_black_vge.png" alt="Black Pouch" fill className="object-cover transition-transform duration-700 group-hover:scale-105 relative z-0" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none z-10" />
               <div className="absolute bottom-8 left-8 text-white">
                 <p className="text-xs font-bold uppercase tracking-widest mb-2 text-brand-gold">Best Sellers</p>
                 <h3 className="text-3xl font-bold mb-4">The Essentials</h3>

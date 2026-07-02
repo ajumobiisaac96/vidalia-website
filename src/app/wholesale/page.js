@@ -27,7 +27,7 @@ export default function Wholesale() {
           {/* Product 1 */}
           <div className="bg-white rounded-2xl p-6 border border-[#eaeaea] shadow-sm hover:shadow-md transition-shadow flex flex-col items-center text-center">
             <div className="relative w-full h-64 mb-8 bg-[#f8f9f8] rounded-xl overflow-hidden">
-              <Image src="/images/pouch_black.png" alt="Mini Hot" fill className="object-contain" />
+              <Image src="/images/pouch_black_vge.png" alt="Mini Hot" fill className="object-contain" />
             </div>
             <h3 className="text-lg font-medium text-[#1c231e] mb-3">Mini Hot</h3>
             <p className="text-sm text-[#1c231e]/70 mb-8 leading-relaxed flex-grow">
@@ -69,7 +69,7 @@ export default function Wholesale() {
           {/* Product 3 */}
           <div className="bg-white rounded-2xl p-6 border border-[#eaeaea] shadow-sm hover:shadow-md transition-shadow flex flex-col items-center text-center">
             <div className="relative w-full h-64 mb-8 bg-[#f8f9f8] rounded-xl overflow-hidden">
-              <Image src="/images/pouch_black.png" alt="Maxi Hot" fill className="object-contain" />
+              <Image src="/images/pouch_black_vge.png" alt="Maxi Hot" fill className="object-contain" />
             </div>
             <h3 className="text-lg font-medium text-[#1c231e] mb-3">Maxi Hot</h3>
             <p className="text-sm text-[#1c231e]/70 mb-8 leading-relaxed flex-grow">

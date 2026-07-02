@@ -73,7 +73,7 @@ function ProductCard({ product }) {
             src={product.image}
             alt={product.name}
             fill
-            className="object-contain"
+            className="object-contain relative z-0"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           />
         </div>

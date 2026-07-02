@@ -42,15 +42,16 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-20 gap-8">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center">
-              <Link href="/" aria-label="Vidalia Home">
+              <Link href="/" aria-label="Vidalia Home" className="flex items-center gap-1 sm:gap-2">
                 <Image
                   src="/logo.png"
                   alt="Vidalia Logo"
                   width={180}
                   height={60}
-                  className="object-contain h-12 w-auto"
+                  className="object-contain h-10 sm:h-12 w-auto"
                   priority
                 />
+                <span className="font-extrabold text-xs sm:text-lg md:text-xl tracking-tight text-brand-chocolate uppercase">African Spice by VGE</span>
               </Link>
             </div>
 
