@@ -62,156 +62,14 @@ export default function Home() {
   return (
     <div ref={rootRef} className="flex flex-col min-h-screen bg-background">
 
-      {/* ════════════════ HERO ════════════════ */}
-      <section id="hero" className="relative w-full min-h-[calc(100vh-120px)] md:min-h-[calc(100vh-168px)] bg-background overflow-hidden pt-[140px] md:pt-[180px]">
-
-        {/*
-          On very wide screens the decorative art below is positioned
-          absolutely, so it must share the same capped-width container as
-          the text — otherwise it drifts to the true viewport edge while
-          the text stays centered, leaving a huge disconnected gap.
-        */}
-        <div className="relative w-full h-full max-w-[1440px] mx-auto">
-          {/* Bottom Left Scatter Spices — desktop only */}
-          <div
-            data-hero-image
-            className="hidden md:block absolute bottom-0 left-0 w-36 h-36 md:w-52 md:h-52 lg:w-64 lg:h-64 pointer-events-none z-0 mix-blend-multiply dark:mix-blend-screen"
-          >
-            <Image
-              src="/images/hero section top left image new.webp"
-              alt="Spices scatter bottom"
-              fill
-              className="object-contain object-left-bottom"
-              sizes="(max-width: 1024px) 208px, 256px"
-            />
-          </div>
-
-          {/* ── DESKTOP LAYOUT (Side-by-side) ── */}
-          <div
-            className="hidden md:block absolute top-[62%] -translate-y-1/2 right-0 w-[450px] h-[450px] lg:w-[500px] lg:h-[500px] rounded-full overflow-hidden pointer-events-none z-0 mix-blend-multiply dark:mix-blend-screen"
-          >
-            <div className="relative w-full h-full animate-spin-slow origin-center">
-              <Image
-                src="/images/hero_spice_tray.webp"
-                alt="Brass tray of African Spices"
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 1024px) 450px, 500px"
-              />
-            </div>
-          </div>
-
-          <div className="hidden md:flex relative z-10 w-full h-full items-center px-4 sm:px-6 lg:px-8">
-            <div className="max-w-[480px] lg:max-w-[560px] pl-0 md:pl-12 lg:pl-24">
-              <h1 className="text-5xl lg:text-[54px] font-bold tracking-tight text-brand-chocolate dark:text-[#E8DCC4] mb-5 leading-[1.1]">
-                <SlideText from="top" delay={0.25}>
-                  <span className="block">Authentic African</span>
-                </SlideText>
-                <SlideText from="bottom" delay={0.4}>
-                  <span className="block">Spices, Delivered</span>
-                </SlideText>
-                <SlideText from="bottom" delay={0.55}>
-                  <span className="block">to Your Doorstep</span>
-                </SlideText>
-              </h1>
-              <SlideText from="bottom" delay={0.7} className="mb-8">
-                <p className="text-base text-brand-chocolate dark:text-[#E8DCC4] font-medium leading-relaxed max-w-sm">
-                  From Mini Hot Suya Pepper to Maxi Hot Pepper Soup Spice — discover the taste of Africa in every pinch.
-                </p>
-              </SlideText>
-              <SlideText from="bottom" delay={0.85} className="mb-16">
-                <Link
-                  href="/products"
-                  className="inline-flex items-center px-9 py-3.5 bg-brand-gold text-white rounded-full text-sm font-bold shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all"
-                >
-                  Shop Now
-                </Link>
-              </SlideText>
-            </div>
-          </div>
-        </div>
-
-        {/* ── MOBILE LAYOUT (Stacked) ── */}
-        <div className="flex flex-col w-full h-full md:hidden px-6 pt-6 pb-4">
-          <div className="flex-shrink-0 z-10 text-center sm:text-left mt-4">
-            <h1 className="text-[2.2rem] sm:text-4xl leading-[1.1] font-bold tracking-tight text-brand-chocolate mb-4">
-              <SlideText from="top" delay={0.25}>
-                <span className="block">Authentic African</span>
-              </SlideText>
-              <SlideText from="bottom" delay={0.4}>
-                <span className="block">Spices, Delivered</span>
-              </SlideText>
-              <SlideText from="bottom" delay={0.55}>
-                <span className="block">to Your Doorstep</span>
-              </SlideText>
-            </h1>
-            <SlideText from="bottom" delay={0.7} className="mb-6 flex justify-center sm:justify-start">
-              <p className="text-sm sm:text-base text-brand-chocolate font-medium leading-relaxed max-w-xs">
-                From Mini Hot Suya Pepper to Maxi Hot Pepper Soup Spice — discover the taste of Africa in every pinch.
-              </p>
-            </SlideText>
-            <SlideText from="bottom" delay={0.85} className="flex justify-center sm:justify-start">
-              <Link
-                href="/products"
-                className="inline-flex items-center px-8 py-3 bg-brand-gold text-white rounded-full text-sm font-bold shadow-lg hover:shadow-xl transition-all"
-              >
-                Shop Now
-              </Link>
-            </SlideText>
-          </div>
-          
-          {/* Mobile Image (centered below text, filling remaining space) */}
-          <div className="flex-1 relative mt-4 min-h-[280px]">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="relative w-[320px] h-[320px] sm:w-[360px] sm:h-[360px] rounded-full overflow-hidden animate-spin-slow mix-blend-multiply">
-                <Image
-                  src="/images/hero_spice_tray.webp"
-                  alt="African Spices tray"
-                  fill
-                  className="object-cover"
-                  priority
-                  sizes="360px"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </section>
-
-      {/* ════════════════ MARQUEE ════════════════ */}
-      <div className="w-full bg-card border-y border-border-subtle py-6 overflow-hidden flex">
-        <div
-          className="animate-marquee whitespace-nowrap flex shrink-0 text-sm md:text-base font-bold uppercase tracking-widest text-muted"
-          style={{ gap: "3rem" }}
-        >
-          <span>Authentic African Spices</span>
-          <span>•</span>
-          <span>100% Natural Ingredients</span>
-          <span>•</span>
-          <span>Sourced from the Motherland</span>
-          <span>•</span>
-          <span>Premium Quality</span>
-          <span>•</span>
-          <span>Authentic African Spices</span>
-          <span>•</span>
-          <span>100% Natural Ingredients</span>
-          <span>•</span>
-          <span>Sourced from the Motherland</span>
-          <span>•</span>
-          <span>Premium Quality</span>
-        </div>
-      </div>
-
       {/* ════════════════ EDITORIAL COLLECTIONS ════════════════ */}
-      <section id="collections" className="py-24 bg-[#F9F5EC] dark:bg-[#111]">
+      <section id="collections" className="pt-[140px] md:pt-[180px] pb-24 bg-[#F9F5EC] dark:bg-[#111]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16" data-slide>
             <h2 className="text-3xl md:text-5xl font-light text-brand-chocolate tracking-tight mb-4">Discover The Spice House Difference</h2>
             <p className="text-brand-chocolate/70 max-w-2xl mx-auto">Elevate your daily rituals with our globally sourced, small-batch milled spice collections.</p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
             {/* Editorial Feature Large */}
             <Link href="/products" className="group relative col-span-1 md:col-span-2 row-span-2 h-[400px] md:h-full rounded-2xl overflow-hidden" data-slide>
@@ -244,21 +102,161 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ════════════════ WHY CHOOSE US ════════════════ */}
-      <section className="relative py-24 bg-white dark:bg-[#0a0a0a] overflow-hidden">
-        <div className="relative w-full max-w-[1440px] mx-auto">
-          {/* Top Right Image (AI Generated Cinnamon Sticks) — capped to the same width as the text below so it doesn't drift to the viewport edge on wide screens */}
-          <div className="absolute top-0 right-0 w-72 h-72 md:w-[450px] md:h-[450px] translate-x-4 -translate-y-4 md:translate-x-8 md:-translate-y-8 opacity-95 pointer-events-none mix-blend-multiply dark:mix-blend-screen z-0">
-            <Image
-              src="/images/cinnamon_sticks_corner.webp"
-              alt="Cinnamon sticks and turmeric"
-              fill
-              className="object-contain object-right-top"
-              sizes="(max-width: 768px) 288px, 450px"
-            />
+      {/* ════════════════ MARQUEE ════════════════ */}
+      <div className="w-full bg-card border-y border-border-subtle py-6 overflow-hidden flex">
+        <div
+          className="animate-marquee whitespace-nowrap flex shrink-0 text-sm md:text-base font-bold uppercase tracking-widest text-muted"
+          style={{ gap: "3rem" }}
+        >
+          <span>Authentic African Spices</span>
+          <span>•</span>
+          <span>100% Natural Ingredients</span>
+          <span>•</span>
+          <span>Sourced from the Motherland</span>
+          <span>•</span>
+          <span>Premium Quality</span>
+          <span>•</span>
+          <span>Authentic African Spices</span>
+          <span>•</span>
+          <span>100% Natural Ingredients</span>
+          <span>•</span>
+          <span>Sourced from the Motherland</span>
+          <span>•</span>
+          <span>Premium Quality</span>
+        </div>
+      </div>
+
+      {/* ════════════════ HERO ════════════════ */}
+      <section id="hero" className="relative w-full overflow-hidden bg-background py-16 md:min-h-screen">
+
+        {/*
+          right/left use a calc() that pins the art to where the edge of a
+          1440px-wide container would be, instead of `right-0`/`left-0`
+          (the true viewport edge). On wide screens that keeps the art tethered
+          to the text; on screens narrower than 1440px it's simply 0, same as before.
+        */}
+
+        {/* Bottom Left Scatter Spices — desktop only */}
+        <div
+          data-hero-image
+          className="hidden md:block absolute bottom-0 left-[max(0px,calc((100%-1440px)/2))] w-36 h-36 md:w-52 md:h-52 lg:w-64 lg:h-64 pointer-events-none z-0 mix-blend-multiply dark:mix-blend-screen"
+        >
+          <Image
+            src="/images/hero section top left image new.webp"
+            alt="Spices scatter bottom"
+            fill
+            className="object-contain object-left-bottom"
+            sizes="(max-width: 1024px) 208px, 256px"
+          />
+        </div>
+
+        {/* ── MOBILE LAYOUT (Stacked) ── */}
+        <div className="flex flex-col w-full h-full md:hidden px-6 pt-6 pb-4">
+          <div className="flex-shrink-0 z-10 text-center sm:text-left mt-4">
+            <h1 className="text-[2.2rem] sm:text-4xl leading-[1.1] font-bold tracking-tight text-brand-chocolate mb-4">
+              <SlideText from="top" delay={0.25}>
+                <span className="block">Authentic African</span>
+              </SlideText>
+              <SlideText from="bottom" delay={0.4}>
+                <span className="block">Spices, Delivered</span>
+              </SlideText>
+              <SlideText from="bottom" delay={0.55}>
+                <span className="block">to Your Doorstep</span>
+              </SlideText>
+            </h1>
+            <SlideText from="bottom" delay={0.7} className="mb-6 flex justify-center sm:justify-start">
+              <p className="text-sm sm:text-base text-brand-chocolate font-medium leading-relaxed max-w-xs">
+                From Mini Hot Suya Pepper to Maxi Hot Pepper Soup Spice — discover the taste of Africa in every pinch.
+              </p>
+            </SlideText>
+            <SlideText from="bottom" delay={0.85} className="flex justify-center sm:justify-start">
+              <Link
+                href="/products"
+                className="inline-flex items-center px-8 py-3 bg-brand-gold text-white rounded-full text-sm font-bold shadow-lg hover:shadow-xl transition-all"
+              >
+                Shop Now
+              </Link>
+            </SlideText>
           </div>
 
-          <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-8 text-center" data-slide>
+          {/* Mobile Image (centered below text, filling remaining space) */}
+          <div className="flex-1 relative mt-4 min-h-[280px]">
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="relative w-[320px] h-[320px] sm:w-[360px] sm:h-[360px] rounded-full overflow-hidden animate-spin-slow mix-blend-multiply">
+                <Image
+                  src="/images/hero_spice_tray.webp"
+                  alt="African Spices tray"
+                  fill
+                  className="object-cover"
+                  priority
+                  sizes="360px"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ── DESKTOP LAYOUT (Side-by-side) ── */}
+        <div
+          className="hidden md:block absolute top-1/2 -translate-y-1/2 right-[max(0px,calc((100%-1440px)/2))] w-[450px] h-[450px] lg:w-[500px] lg:h-[500px] rounded-full overflow-hidden pointer-events-none z-0 mix-blend-multiply dark:mix-blend-screen"
+        >
+          <div className="relative w-full h-full animate-spin-slow origin-center">
+            <Image
+              src="/images/hero_spice_tray.webp"
+              alt="Brass tray of African Spices"
+              fill
+              className="object-cover"
+              priority
+              sizes="(max-width: 1024px) 450px, 500px"
+            />
+          </div>
+        </div>
+
+        <div className="hidden md:flex relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-full items-center">
+          <div className="max-w-[480px] lg:max-w-[560px] pl-0 md:pl-12 lg:pl-24">
+            <h1 className="text-5xl lg:text-[54px] font-bold tracking-tight text-brand-chocolate dark:text-[#E8DCC4] mb-5 leading-[1.1]">
+              <SlideText from="top" delay={0.25}>
+                <span className="block">Authentic African</span>
+              </SlideText>
+              <SlideText from="bottom" delay={0.4}>
+                <span className="block">Spices, Delivered</span>
+              </SlideText>
+              <SlideText from="bottom" delay={0.55}>
+                <span className="block">to Your Doorstep</span>
+              </SlideText>
+            </h1>
+            <SlideText from="bottom" delay={0.7} className="mb-8">
+              <p className="text-base text-brand-chocolate dark:text-[#E8DCC4] font-medium leading-relaxed max-w-sm">
+                From Mini Hot Suya Pepper to Maxi Hot Pepper Soup Spice — discover the taste of Africa in every pinch.
+              </p>
+            </SlideText>
+            <SlideText from="bottom" delay={0.85} className="mb-16">
+              <Link
+                href="/products"
+                className="inline-flex items-center px-9 py-3.5 bg-brand-gold text-white rounded-full text-sm font-bold shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all"
+              >
+                Shop Now
+              </Link>
+            </SlideText>
+          </div>
+        </div>
+
+      </section>
+
+      {/* ════════════════ WHY CHOOSE US ════════════════ */}
+      <section className="relative py-24 bg-white dark:bg-[#0a0a0a] overflow-hidden">
+        {/* Top Right Image (AI Generated Cinnamon Sticks) — right offset pins it to a 1440px-wide container edge instead of the true viewport edge */}
+        <div className="absolute top-0 right-[max(0px,calc((100%-1440px)/2))] w-72 h-72 md:w-[450px] md:h-[450px] translate-x-4 -translate-y-4 md:translate-x-8 md:-translate-y-8 opacity-95 pointer-events-none mix-blend-multiply dark:mix-blend-screen z-0">
+          <Image
+            src="/images/cinnamon_sticks_corner.webp"
+            alt="Cinnamon sticks and turmeric"
+            fill
+            className="object-contain object-right-top"
+            sizes="(max-width: 768px) 288px, 450px"
+          />
+        </div>
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-8 text-center" data-slide>
           <h2 className="text-3xl md:text-[42px] font-bold text-brand-chocolate tracking-tight mb-3">Why Choose Us</h2>
           <p className="text-base md:text-lg text-brand-chocolate/80 font-medium tracking-wide">"What Makes Our Spices Special?"</p>
 
@@ -316,7 +314,6 @@ export default function Home() {
                 <p className="text-base text-brand-chocolate/70 font-semibold">Stone-ground, sun-dried</p>
               </div>
             </div>
-          </div>
           </div>
         </div>
       </section>
