@@ -7,7 +7,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCart } from "@/context/CartContext";
 import { products, getProductBySlug, heatColors } from "@/lib/products";
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
+import { toast } from "react-toastify";
+import { isLoggedIn } from "@/lib/auth";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -33,6 +35,7 @@ export default function ProductDetailPage({ params: paramsPromise }) {
   if (!product) notFound();
 
   const { addToCart } = useCart();
+  const router = useRouter();
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -54,6 +57,11 @@ export default function ProductDetailPage({ params: paramsPromise }) {
   }, []);
 
   const handleAddToCart = () => {
+    if (!isLoggedIn()) {
+      toast.info("Please log in to add items to your cart.");
+      router.push("/login");
+      return;
+    }
     addToCart(product, { ...selectedVariant }, qty);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
@@ -66,7 +74,7 @@ export default function ProductDetailPage({ params: paramsPromise }) {
     <div ref={rootRef} className="min-h-screen bg-background pt-[140px] md:pt-[180px]">
 
       {/* Breadcrumb */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <nav className="flex items-center gap-2 text-xs text-muted">
           <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
           <span>/</span>
@@ -77,7 +85,7 @@ export default function ProductDetailPage({ params: paramsPromise }) {
       </div>
 
       {/* Main Product Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
 
           {/* Left: Product Image */}
@@ -246,7 +254,7 @@ export default function ProductDetailPage({ params: paramsPromise }) {
       </section>
 
       {/* Tabs: About / Ingredients / Reviews */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         {/* Tab navigation */}
         <div className="flex border-b border-border-subtle mb-10 gap-1 overflow-x-auto">
           {[
@@ -374,7 +382,7 @@ export default function ProductDetailPage({ params: paramsPromise }) {
       {/* Related Products */}
       {related.length > 0 && (
         <section className="bg-[#F9F5EC] dark:bg-[#111] py-16 border-t border-border-subtle" data-slide>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-end justify-between mb-10">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-brand-gold mb-2">More Like This</p>

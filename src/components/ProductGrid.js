@@ -3,10 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useLayoutEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCart } from "@/context/CartContext";
 import { products, heatColors } from "@/lib/products";
+import { isLoggedIn } from "@/lib/auth";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,12 +32,18 @@ function StarRating({ rating }) {
 
 function ProductCard({ product }) {
   const { addToCart } = useCart();
+  const router = useRouter();
   const [added, setAdded] = useState(false);
   const heat = heatColors[product.heatLevel];
 
   const handleAdd = (e) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!isLoggedIn()) {
+      toast.info("Please log in to add items to your cart.");
+      router.push("/login");
+      return;
+    }
     addToCart(product, product.variants[0], 1);
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);

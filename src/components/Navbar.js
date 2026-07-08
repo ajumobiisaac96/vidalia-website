@@ -38,7 +38,7 @@ export default function Navbar() {
         }`}
       >
         {/* Top Row: Logo, Search, Icons */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 gap-8">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center">
@@ -131,7 +131,7 @@ export default function Navbar() {
 
         {/* Bottom Row: Navigation Links (Desktop only) */}
         <div className="hidden md:block border-t border-border-subtle bg-card-alt">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-center space-x-12 h-12">
               {navLinks.map((link) => (
                 <Link

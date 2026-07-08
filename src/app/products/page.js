@@ -3,11 +3,13 @@
 import { useState, useRef, useLayoutEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCart } from "@/context/CartContext";
 import { products, bundles, heatColors } from "@/lib/products";
 import { toast } from "react-toastify";
+import { isLoggedIn } from "@/lib/auth";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +27,7 @@ function StarRating({ rating }) {
 
 export default function ProductsPage() {
   const rootRef = useRef(null);
+  const router = useRouter();
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeHeat, setActiveHeat] = useState("All");
   const [sortBy, setSortBy] = useState("default");
@@ -59,6 +62,11 @@ export default function ProductsPage() {
   const handleAdd = (e, product) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!isLoggedIn()) {
+      toast.info("Please log in to add items to your cart.");
+      router.push("/login");
+      return;
+    }
     addToCart(product, product.variants[0], 1);
     setAddedIds((prev) => ({ ...prev, [product.id]: true }));
     setTimeout(() => setAddedIds((prev) => ({ ...prev, [product.id]: false })), 1500);
@@ -86,7 +94,7 @@ export default function ProductsPage() {
 
       {/* Main Layout */}
       <section className="py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Mobile Filter Toggle */}
           <div className="md:hidden flex justify-between items-center mb-6">
@@ -263,7 +271,7 @@ export default function ProductsPage() {
 
       {/* Bundles Section */}
       <section className="py-16 bg-brand-chocolate">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12" data-slide>
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-brand-gold mb-3">Best Value</p>
             <h2 className="text-3xl md:text-4xl font-bold text-white">Curated Bundles</h2>
@@ -307,7 +315,7 @@ export default function ProductsPage() {
 
       {/* Partner + Form */}
       <section className="py-24 bg-card-alt border-t border-border-subtle">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
             <div data-slide>
               <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-4">Trade Programme</p>
@@ -375,7 +383,7 @@ export default function ProductsPage() {
 
       {/* Stats bar */}
       <section className="py-16 bg-background border-t border-border-subtle">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-[1440px] mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[["50+", "Global Partners"], ["100%", "Organic Certified"], ["24h", "Dispatch Guarantee"], ["6", "Iconic Blends"]].map(([v, l]) => (
               <div key={l} data-slide>

@@ -16,7 +16,7 @@ export default function AuthLayout({ children }) {
       <body className="min-h-screen bg-[#F9F5EC] text-foreground flex flex-col">
         {/* Auth Top Bar */}
         <header className="fixed top-0 left-0 right-0 z-50 bg-[#F9F5EC]/90 backdrop-blur-sm border-b border-black/10">
-          <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
             <Link href="/">
               <Image src="/logo.png" alt="Vidalia" width={140} height={50} className="h-10 w-auto object-contain" priority />
             </Link>

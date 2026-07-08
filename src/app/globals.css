@@ -75,6 +75,7 @@
 }
 
 html {
+  background: var(--background);
   scrollbar-width: none;
   -ms-overflow-style: none;
   overflow-x: clip;

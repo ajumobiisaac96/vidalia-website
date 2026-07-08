@@ -95,7 +95,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* ── Philosophy ── */}
-      <section className="py-16 max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="py-16 max-w-[1440px] mx-auto px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center gap-16">
           <div data-slide className="flex-1 relative w-full aspect-[4/5] md:aspect-square bg-[#F9F5EC] dark:bg-[#111] rounded-3xl overflow-hidden border border-border-subtle shadow-xl">
             <Image
@@ -129,7 +129,7 @@ export default function AboutUsPage() {
 
       {/* ── Pillars ── */}
       <section className="py-24 bg-card border-y border-border-subtle">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-8">
           <h2 data-slide className="text-3xl md:text-4xl font-bold text-brand-chocolate dark:text-[#E8DCC4] text-center mb-16">Pillars of Excellence</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

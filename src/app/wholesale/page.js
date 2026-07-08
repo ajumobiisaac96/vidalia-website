@@ -17,7 +17,7 @@ export default function Wholesale() {
       </section>
 
       {/* Product Collection */}
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <section className="py-12 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex justify-between items-center border-b border-[#eaeaea] pb-4 mb-12">
           <h2 className="text-sm font-medium text-[#1c231e]">The Daily Ritual Collection</h2>
           <span className="text-xs font-semibold text-[#1c231e]/50 uppercase tracking-widest">3 Distinct Intensities</span>
@@ -88,7 +88,7 @@ export default function Wholesale() {
       </section>
 
       {/* Application Section */}
-      <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <section className="py-24 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="bg-[#faf9f6] rounded-3xl p-8 md:p-16 flex flex-col lg:flex-row gap-16">
           
           {/* Left: Info */}
@@ -188,7 +188,7 @@ export default function Wholesale() {
 
       {/* Trust Badges */}
       <section className="py-12 border-t border-[#eaeaea] bg-white">
-        <div className="max-w-7xl mx-auto px-4 flex flex-wrap justify-between items-center text-center gap-8 text-[#1c231e]/70 text-sm">
+        <div className="max-w-[1440px] mx-auto px-4 flex flex-wrap justify-between items-center text-center gap-8 text-[#1c231e]/70 text-sm">
           <div>
             <p className="font-semibold text-lg text-[#1c231e]">50+</p>
             <p className="text-xs">Global Partners</p>
